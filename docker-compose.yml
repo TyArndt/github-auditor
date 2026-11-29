@@ -4,7 +4,7 @@
 #                                                or METABASE_PORT from .env)
 services:
   db:
-    image: postgres:17
+    image: postgres:19
     environment:
       POSTGRES_USER: auditor
       POSTGRES_PASSWORD: auditor
@@ -26,7 +26,7 @@ services:
   # The SQL is inline (no bind mount): host file sharing on Windows can hang container
   # creation. In AWS (Phase 4) these roles get generated passwords instead.
   db-setup:
-    image: postgres:17
+    image: postgres:19
     profiles: ["reports"]
     depends_on:
       db:
